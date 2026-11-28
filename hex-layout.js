@@ -34,12 +34,13 @@
     ];
 
     var NAV_LINKS = [
-        { id: 'home', text: 'Home', href: 'home.html' },
-        { id: 'about', text: 'About', href: 'about.html' },
-        { id: 'writings', text: 'Writings', href: 'writings.html' },
+        { id: 'home', text: 'Home', zh: '首页', href: 'home.html' },
+        { id: 'about', text: 'About', zh: '关于', href: 'about.html' },
+        { id: 'writings', text: 'Writings', zh: '文章', href: 'writings.html' },
         {
             id: 'photo',
             text: 'Photo',
+            zh: '摄影',
             href: 'https://www.instagram.com/yanpanphoto/',
             external: true
         }
@@ -161,13 +162,14 @@
          * Centers: yB, yB+0.75H, yB+1.25H, yB+1.75H, yB+2.25H
          */
         var slots = [
-            { id: 'brand', kind: 'brand', text: 'Yan Pan', units: 1, x: brandCx, y: brandCy }
+            { id: 'brand', kind: 'brand', text: 'Yan Pan', zh: '潘言', units: 1, x: brandCx, y: brandCy }
         ];
         NAV_LINKS.forEach(function (link, i) {
             slots.push({
                 id: link.id,
                 kind: 'nav',
                 text: link.text,
+                zh: link.zh,
                 href: link.href,
                 external: !!link.external,
                 units: 0.5,
@@ -233,6 +235,8 @@
         root.style.setProperty('--site-content-top', m.innerTop + 'px');
         root.style.setProperty('--site-pad', m.pad + 'px');
         root.style.setProperty('--site-sidebar-x', m.brandCx + 'px');
+        var lastLink = m.slots[m.slots.length - 1];
+        root.style.setProperty('--site-language-cy', (lastLink.y + m.hexH / 2) + 'px');
         // Vertical center of the Yan Pan brand hex (viewport coords)
         root.style.setProperty('--site-brand-cy', m.brandCy + 'px');
     }
@@ -250,7 +254,6 @@
         if (!host) {
             host = document.createElement('nav');
             host.id = 'site-nav';
-            host.setAttribute('aria-label', 'Primary');
             document.body.insertBefore(host, document.body.firstChild);
         }
 
@@ -299,7 +302,7 @@
                             '<div class="' + cls + '" style="' + style + '">' +
                             '<div class="hex-player-embed">' +
                             '<iframe src="' + VIDEO_SRC +
-                            '" title="infinity repeating..."' +
+                            '" title="Infinity Repeating"' +
                             ' allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"' +
                             ' referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>' +
                             '</div></div>';
@@ -307,22 +310,23 @@
                         html +=
                             '<div class="' + cls + '" style="' + style + '">' +
                             '<button type="button" class="site-nav-library-btn" id="hex-library-btn"' +
-                            ' aria-label="Play infinity repeating">' +
-                            '<span class="site-nav-library-title">The Library</span>' +
-                            '<span class="site-nav-library-sub">infinity repeating...</span>' +
+                            '>' +
+                            '<span class="site-nav-library-title" data-zh="图书馆">The Library</span>' +
+                            '<span class="site-nav-library-sub" lang="en">infinity repeating...</span>' +
                             '</button></div>';
                     }
                 } else {
                     html +=
                         '<div class="' + cls + '" style="' + style + '">' +
-                        '<span class="site-nav-text site-nav-text--brand">Yan Pan</span>' +
+                        '<span class="site-nav-text site-nav-text--brand" data-zh="' + slot.zh + '">' + slot.text + '</span>' +
                         '</div>';
                 }
             } else {
                 var target = slot.external ? ' target="_blank" rel="noopener"' : '';
                 html +=
                     '<div class="' + cls + '" style="' + style + '">' +
-                    '<a class="site-nav-link" href="' + slot.href + '"' + target + '>' +
+                    '<a class="site-nav-link" data-zh="' + slot.zh + '" href="' + slot.href + '"' +
+                    (active ? ' aria-current="page"' : '') + target + '>' +
                     slot.text +
                     '</a></div>';
             }
@@ -350,6 +354,7 @@
         }
 
         host.innerHTML = html;
+        translateSidebar();
         host.hidden = false;
         document.body.classList.add('hex-site-layout');
 
@@ -363,6 +368,20 @@
 
         return m;
     }
+
+    function translateSidebar() {
+        var host = document.getElementById('site-nav');
+        if (!host) return;
+        var text = window.SiteLanguage.text;
+        host.setAttribute('aria-label', text('Primary navigation', '主导航'));
+        host.querySelectorAll('[data-zh]').forEach(function (node) {
+            if (!node.dataset.en) node.dataset.en = node.textContent;
+            node.textContent = text(node.dataset.en, node.dataset.zh);
+        });
+        var library = host.querySelector('#hex-library-btn');
+        if (library) library.setAttribute('aria-label', text('Play Infinity Repeating', '播放《Infinity Repeating》'));
+    }
+    document.addEventListener('site-language-change', translateSidebar);
 
     /** Axial range covering the viewport (for full board drawing). */
     function coverRange(m) {

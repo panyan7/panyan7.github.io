@@ -4,6 +4,7 @@ title_en: "The Burning Plain: Poetic Poverty"
 date: "2025-05-01"
 language: zh
 background: "[*El Llano en llamas*](https://en.wikipedia.org/wiki/El_Llano_en_llamas) (*The Burning Plain*) is a collection of short stories by the Mexican author [Juan Rulfo](https://en.wikipedia.org/wiki/Juan_Rulfo)."
+background_zh: "[《燃烧的原野》](https://en.wikipedia.org/wiki/El_Llano_en_llamas)（*El Llano en llamas*）是墨西哥作家[胡安·鲁尔福](https://en.wikipedia.org/wiki/Juan_Rulfo)的短篇小说集。"
 ---
 
 # 墨西哥人的穷苦

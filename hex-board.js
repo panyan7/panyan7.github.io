@@ -37,7 +37,7 @@
     function formatDateCondensed(dateString) {
         var parts = dateString.split('-');
         var date = new Date(parts[0], parts[1] - 1, parts[2]);
-        return date.toLocaleDateString('en-US', { month: '2-digit', year: '2-digit' });
+        return date.toLocaleDateString(document.documentElement.lang, { month: '2-digit', year: '2-digit' });
     }
 
     function cssEscape(value) {
@@ -106,7 +106,7 @@
             var slot = articleUserSlots[si++];
             takeUser(slot[0], slot[1], {
                 type: 'blog',
-                text: b.title,
+                text: SiteLanguage.text(b.titleEn, b.titleZh),
                 date: b.date,
                 filename: b.filename
             });
@@ -209,12 +209,14 @@
         );
     }
 
-    function render() {
+    function render(keepSidebar) {
         var board = document.getElementById('hex-board');
         if (!board || !state.visible || !HL()) return;
 
         HL().invalidate();
-        var m = HL().mountSidebar({ activePage: 'writings.html', showDividers: true });
+        var m = keepSidebar ? HL().getMetrics() : HL().mountSidebar({ activePage: 'writings.html', showDividers: true });
+        board.setAttribute('aria-label', SiteLanguage.text('Writings', '文章'));
+        state.content = placeContent(state.blogs);
 
         var contentMap = {};
         var filledList = [];
@@ -282,7 +284,7 @@
             var date = formatDateCondensed(cell.date);
             inner =
                 '<a class="hex-label-link hex-label-link--blog" href="#' +
-                escapeHtml(cell.filename) + '">' +
+                escapeHtml(cell.filename) + '" title="' + escapeHtml(cell.text) + '">' +
                 '<span class="hex-label-date">' + escapeHtml(date) + '</span>' +
                 '<span class="hex-label-text">' + escapeHtml(cell.text) + '</span>' +
                 '</a>';
@@ -331,7 +333,6 @@
 
     function showList(blogs) {
         state.blogs = blogs || [];
-        state.content = placeContent(state.blogs);
         state.visible = true;
 
         var board = document.getElementById('hex-board');

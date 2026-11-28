@@ -4,6 +4,7 @@ title_en: "Last Evenings on Earth"
 date: "2026-09-16"
 language: zh
 background: "[*Últimos atardeceres en la tierra*](https://en.wikipedia.org/wiki/Last_Evenings_on_Earth) (*Last Evenings on Earth*) is a postmodernist short story by the Chilean author [Roberto Bolaño](https://en.wikipedia.org/wiki/Roberto_Bola%C3%B1o)."
+background_zh: "[《地球上最后的夜晚》](https://en.wikipedia.org/wiki/Last_Evenings_on_Earth)（*Últimos atardeceres en la tierra*）是智利作家[罗贝托·波拉尼奥](https://en.wikipedia.org/wiki/Roberto_Bola%C3%B1o)的一篇后现代主义短篇小说。"
 ---
 
 《地球上最后的夜晚》是P读的第一本B（或者阿图罗·贝拉诺，或者罗贝托·波拉尼奥，那时P还没想到B会成为他最喜欢的作家）的作品。就如同某位贵州长镜头爱好者（P所喜爱的毕赣导演）几乎同名的电影一样，科幻的标题和与科幻完全无关的内容，引发了诸多由标题产生兴趣的大众读者的不满。部分读者即使是出于一些原因，比如「21世纪最佳小说的作者」等噱头，知道了这位圈外毫无名气的智利作家，在阅读时也难免会产生许多困惑。这本书语言上十分平淡，许多故事的情节也看不出什么特别的意义，但是一种说不出的感觉在P阅读时在心头萦绕。热衷于「无病呻吟」的文艺青年（比如笔者P）若是读了这本书，或许能切实地体会到智利版本的「疏离感」。

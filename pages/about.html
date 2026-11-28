@@ -6,42 +6,52 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>About - Yan Pan</title>
+    <title data-zh="关于 - 潘言">About - Yan Pan</title>
+    <script src="../site-language.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../styles.css?v=3.14">
+    <link rel="stylesheet" href="../styles.css?v=4.2">
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
 <body class="hex-site-layout about-page">
+    <button type="button" class="language-switch" lang="zh-CN" aria-label="切换到中文">中文</button>
     <main class="content site-content hex-positioned-content">
         <div class="page active">
-            <h2 class="page-title-align-brand">About Me</h2>
-            <p>
+            <h2 class="page-title-align-brand"><span data-copy="en">About Me</span><span data-copy="zh">关于</span></h2>
+            <p data-copy="en">
                 I work on video generation.
                 I currently work at <a href="https://x.ai/" target="_blank" rel="noopener">xAI</a> on multimodal data for <a href="https://grok.com/imagine" target="_blank" rel="noopener">Grok Imagine Video</a> (<a href="https://x.com/arena/status/2060874057130934376" target="_blank" rel="noopener">1.5</a>, <a href="https://x.com/grok/status/2083353607370416632" target="_blank" rel="noopener">omni reference</a>, 2.0).
                 I graduated from <a href="https://cs.cmu.edu" target="_blank" rel="noopener">Carnegie Mellon University</a> with M.S. in machine learning and B.S. in computer science and mathematics.
             </p>
 
-            <p>
+            <p data-copy="zh">
+                我的工作领域是视频生成。
+                我目前在<a href="https://x.ai/" target="_blank" rel="noopener">xAI</a> 做 <a href="https://grok.com/imagine" target="_blank" rel="noopener">Grok Imagine Video</a> 的多模态数据（<a href="https://x.com/arena/status/2060874057130934376" target="_blank" rel="noopener">1.5</a>、<a href="https://x.com/grok/status/2083353607370416632" target="_blank" rel="noopener">omni reference</a>、2.0）。
+                我毕业于<a href="https://cs.cmu.edu" target="_blank" rel="noopener">卡内基梅隆大学</a>，获机器学习理学硕士学位和计算机科学与数学理学学士学位。
+            </p>
+            <p data-copy="en">
                 Outside of work, I'm passionate about the arts, including literature, photography, and films.
-                I play a wide range of sports (primarily soccer and marathon). I also like cocktails and bartending.
+                I am interested in a wide range of sports, primarily soccer and marathon. I also like cocktails and bartending, and wanted to own a bar after I retire.
                 I'm originally from Beijing, China.
             </p>
 
+            <p data-copy="zh">
+                工作之余，我热爱艺术，包括文学、摄影、电影等等。
+                我感兴趣很多运动，主要是踢足球和跑马拉松。我也喜欢鸡尾酒和调酒，想在退休后开一家酒吧。
+                我来自中国北京。
+            </p>
+
             <p>
-                Some random things that I like:
-                <span id="random-concept" class="random-value">Loading...</span>,
-                <span id="random-creator" class="random-value">Loading...</span>,
-                and <span id="random-work" class="random-value">Loading...</span>.
-                <button id="generate-random" class="random-button">Shuffle</button>
+                <span data-copy="en">Some random things that I like: </span><span data-copy="zh">一些我喜欢的随机事物：</span><span id="random-concept" class="random-value"></span><span data-copy="en">, </span><span data-copy="zh">、</span><span id="random-creator" class="random-value"></span><span data-copy="en">, and </span><span data-copy="zh">和</span><span id="random-work" class="random-value"></span><span data-copy="en">.</span><span data-copy="zh">。</span>
+                <button id="generate-random" class="random-button"><span data-copy="en">Shuffle</span><span data-copy="zh">换一组</span></button>
             </p>
         </div>
     </main>
-    <script src="../hex-layout.js?v=3.8"></script>
+    <script src="../hex-layout.js?v=4.2"></script>
     <script src="../script.js?v=3.14"></script>
-    <script src="../random-generator.js?v=3.6"></script>
+    <script src="../random-generator.js?v=4.0"></script>
 </body>
 </html>

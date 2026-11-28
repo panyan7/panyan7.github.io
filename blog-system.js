@@ -15,6 +15,12 @@ class BlogSystem {
         
         await this.loadBlogs();
         this.handleNavigation();
+        document.addEventListener('site-language-change', () => {
+            const post = this.blogs.find(blog => blog.filename === window.location.hash.slice(1));
+            if (post) this.updatePostLabels(post);
+            else if (this.usesHexBoard()) window.HexBoard.render(true);
+            else this.renderBlogList();
+        });
     }
 
     usesHexBoard() {
@@ -115,6 +121,7 @@ class BlogSystem {
         // Parse frontmatter fields
         const title = this.extractFrontmatterField(frontmatter, 'title');
         const titleEn = this.extractFrontmatterField(frontmatter, 'title_en');
+        const titleZh = this.extractFrontmatterField(frontmatter, 'title_zh');
         const date = this.extractFrontmatterField(frontmatter, 'date');
         const language = this.extractFrontmatterField(frontmatter, 'language') || 'en';
         const background = this.extractFrontmatterFieldMultiLine(frontmatter, 'background');
@@ -122,10 +129,12 @@ class BlogSystem {
         return {
             filename: filename.replace('.md', ''),
             title,
-            titleEn,
+            titleEn: titleEn || title,
+            titleZh: titleZh || title,
             date,
             language,
-            background: background,
+            background,
+            backgroundZh: this.extractFrontmatterFieldMultiLine(frontmatter, 'background_zh'),
             content: this.parseMarkdownContent(content)
         };
     }
@@ -259,6 +268,7 @@ class BlogSystem {
     }
 
     renderBlogList() {
+        SiteLanguage.updatePageTitle();
         if (this.usesHexBoard()) {
             window.HexBoard.showList(this.blogs);
             return;
@@ -269,14 +279,13 @@ class BlogSystem {
 
         let html = '';
         this.blogs.forEach(blog => {
-            const englishTitle = blog.titleEn ? `<div class="blog-title-en">${blog.titleEn}</div>` : '';
+            const title = SiteLanguage.text(blog.titleEn, blog.titleZh);
             html += `
                 <div class="blog-item">
                     <div class="blog-title-row">
                         <span class="blog-date-condensed">${this.formatDateCondensed(blog.date)}</span>
                         <div class="blog-title-container">
-                            <h3 class="blog-title"><a href="#${blog.filename}">${blog.title}</a></h3>
-                            ${englishTitle}
+                            <h3 class="blog-title"><a href="#${this.escapeHtml(blog.filename)}">${this.escapeHtml(title)}</a></h3>
                         </div>
                     </div>
                 </div>
@@ -288,7 +297,10 @@ class BlogSystem {
 
     loadBlog(filename) {
         const blog = this.blogs.find(b => b.filename === filename);
-        if (!blog) return;
+        if (!blog) {
+            this.renderBlogList();
+            return;
+        }
 
         // Update the URL hash
         if (window.location.hash.substring(1) !== filename) {
@@ -298,33 +310,48 @@ class BlogSystem {
         const backgroundSection = blog.background ? `
             <div class="background-section">
                 <div class="background-header" onclick="this.parentElement.classList.toggle('expanded')">
-                    <span class="background-title">Background</span>
+                    <span class="background-title"></span>
                     <span class="background-toggle">▼</span>
                 </div>
-                <div class="background-content">${this.parseMarkdownContent(blog.background)}</div>
+                <div class="background-content"></div>
             </div>
         ` : '';
 
         const postHtml = `
             <div class="blog-post">
-                <h2>${blog.title}</h2>
-                <p class="blog-meta">${this.formatDate(blog.date)}</p>
+                <h2></h2>
+                <p class="blog-meta"></p>
                 ${backgroundSection}
-                <div class="blog-content">${blog.content}</div>
+                <div class="blog-content" lang="${this.escapeHtml(blog.language)}">${blog.content}</div>
                 <div class="blog-navigation">
-                    <a href="#">← Back to Writings</a>
+                    <a href="#"></a>
                 </div>
             </div>
         `;
 
         if (this.usesHexBoard()) {
             window.HexBoard.showPostPanel(postHtml);
-            return;
+        } else {
+            const pageContent = document.querySelector('.page.active');
+            if (pageContent) pageContent.innerHTML = postHtml;
         }
+        this.updatePostLabels(blog);
+    }
 
-        const pageContent = document.querySelector('.page.active');
-        if (pageContent) {
-            pageContent.innerHTML = postHtml;
+    updatePostLabels(blog) {
+        const post = document.querySelector('.blog-post');
+        if (!post) return;
+        const text = SiteLanguage.text;
+        const title = text(blog.titleEn, blog.titleZh);
+        post.querySelector('h2').textContent = title;
+        document.title = title + ' - ' + text('Yan Pan', '潘言');
+        post.querySelector('.blog-meta').textContent = this.formatDate(blog.date);
+        post.querySelector('.blog-navigation a').textContent = text('← Back to Writings', '← 返回文章目录');
+        if (blog.background) {
+            post.querySelector('.background-title').textContent = text('Background', '背景介绍');
+            const background = post.querySelector('.background-content');
+            background.lang = text('en', blog.backgroundZh ? 'zh-CN' : 'en');
+            background.innerHTML = this.parseMarkdownContent(text(blog.background, blog.backgroundZh || blog.background));
         }
     }
 
@@ -335,7 +362,7 @@ class BlogSystem {
         }
 
         if (this.usesHexBoard()) {
-            window.HexBoard.showList(this.blogs);
+            this.renderBlogList();
             return;
         }
 
@@ -350,7 +377,7 @@ class BlogSystem {
         // Parse the date string and create a date in local timezone
         const [year, month, day] = dateString.split('-');
         const date = new Date(year, month - 1, day); // month is 0-indexed
-        return date.toLocaleDateString('en-US', {
+        return date.toLocaleDateString(document.documentElement.lang, {
             year: 'numeric',
             month: 'long',
             day: 'numeric'
@@ -361,7 +388,7 @@ class BlogSystem {
         // Parse the date string and create a date in local timezone
         const [year, month, day] = dateString.split('-');
         const date = new Date(year, month - 1, day); // month is 0-indexed
-        return date.toLocaleDateString('en-US', {
+        return date.toLocaleDateString(document.documentElement.lang, {
             month: '2-digit',
             year: '2-digit'
         });

@@ -1,68 +1,43 @@
-class RandomGenerator {
-    constructor() {
-        this.randomItems = {
-            concepts: [
-                'Postmodernism', 'Magical Realism', 'Stream of Consciousness',
-                'Latin American Literature', 'Existentialism', 'Romanticism',
-                'Surrealist Poetry', 'Undecidability', 'Randomness'
-            ],
-            creators: [
-                'Roberto Bolaño', 'Jorge Luis Borges', 'Thomas Pynchon',
-                'Joel Meyerowitz', 'Stephen Shore', 'Rinko Kawauchi',
-                'David Lynch', 'Wong Kar-Wai', 'Ang Lee'
-            ],
-            works: [
-                'One Hundred Years of Solitude', 'Pedro Páramo', 'Residence on Earth',
-                'Gravity\'s Rainbow', 'The Savage Detectives', '2666',
-                'A Shimmer of Possibility', 'Uncommon Places',
-                'Mulholland Drive', 'Pulp Fiction', 'The Matrix'
-            ]
-        };
-        this.init();
-    }
+// Each pair describes one choice, so switching languages keeps the same three items.
+const randomFavorites = {
+    concept: [
+        ['Postmodernism', '后现代主义'], ['Magical Realism', '魔幻现实主义'],
+        ['Stream of Consciousness', '意识流'], ['Latin American Literature', '拉美文学'],
+        ['Existentialism', '存在主义'], ['Romanticism', '浪漫主义'],
+        ['Surrealist Poetry', '超现实主义诗歌'], ['Undecidability', '不可判定性'],
+        ['Randomness', '随机性']
+    ],
+    creator: [
+        ['Roberto Bolaño', '罗贝托·波拉尼奥'], ['Jorge Luis Borges', '豪尔赫·路易斯·博尔赫斯'],
+        ['Thomas Pynchon', '托马斯·品钦'], ['Joel Meyerowitz', '乔尔·迈耶罗维茨'],
+        ['Stephen Shore', '斯蒂芬·肖尔'], ['Rinko Kawauchi', '川内伦子'],
+        ['David Lynch', '大卫·林奇'], ['Wong Kar-Wai', '王家卫'], ['Ang Lee', '李安']
+    ],
+    work: [
+        ['One Hundred Years of Solitude', '百年孤独'], ['Pedro Páramo', '佩德罗·巴拉莫'],
+        ['Residence on Earth', '大地上的居所'], ["Gravity's Rainbow", '万有引力之虹'],
+        ['The Savage Detectives', '荒野侦探'], ['2666', '2666'], ['Uncommon Places', '不寻常之地'],
+        ['Mulholland Drive', '穆赫兰道'], ['Pulp Fiction', '低俗小说'], ['The Matrix', '黑客帝国']
+    ]
+};
 
-    init() {
-        // Generate initial random items
-        this.generateRandomItems();
-
-        // Add event listener for the button
-        const generateButton = document.getElementById('generate-random');
-        if (generateButton) {
-            generateButton.addEventListener('click', () => {
-                this.generateRandomItems();
-            });
+document.addEventListener('DOMContentLoaded', () => {
+    const selected = {};
+    const generateButton = document.getElementById('generate-random');
+    function render() {
+        for (const [kind, pair] of Object.entries(selected)) {
+            document.getElementById('random-' + kind).textContent = SiteLanguage.text(...pair);
         }
     }
-
-    generateRandomItems() {
-        const randomConcept = this.randomItems.concepts[Math.floor(Math.random() * this.randomItems.concepts.length)];
-        const randomCreator = this.randomItems.creators[Math.floor(Math.random() * this.randomItems.creators.length)];
-        const randomWork = this.randomItems.works[Math.floor(Math.random() * this.randomItems.works.length)];
-
-        // Update the display
-        const conceptElement = document.getElementById('random-concept');
-        const creatorElement = document.getElementById('random-creator');
-        const workElement = document.getElementById('random-work');
-
-        if (conceptElement) conceptElement.textContent = randomConcept;
-        if (creatorElement) creatorElement.textContent = randomCreator;
-        if (workElement) workElement.textContent = randomWork;
-
-        // Animate the button
-        const generateButton = document.getElementById('generate-random');
-        if (generateButton) {
-            generateButton.style.transform = 'scale(0.95)';
-            setTimeout(() => {
-                generateButton.style.transform = 'scale(1)';
-            }, 150);
+    function shuffle() {
+        for (const [kind, choices] of Object.entries(randomFavorites)) {
+            selected[kind] = choices[Math.floor(Math.random() * choices.length)];
         }
+        render();
+        generateButton.style.transform = 'scale(0.95)';
+        setTimeout(() => { generateButton.style.transform = 'scale(1)'; }, 150);
     }
-}
-
-// Initialize random generator when DOM is loaded
-document.addEventListener('DOMContentLoaded', function() {
-    // Only initialize on about page
-    if (window.location.pathname.includes('about.html')) {
-        new RandomGenerator();
-    }
+    generateButton.addEventListener('click', shuffle);
+    document.addEventListener('site-language-change', render);
+    shuffle();
 });

@@ -166,7 +166,7 @@ function loadSidebarLegacy() {
         .catch(function () {
             sidebarContainer.innerHTML =
                 '<nav class="sidebar">' +
-                '<div class="nav-header"><h1>Yan Pan</h1></div>' +
+                '<div class="nav-header"><h1><span data-copy="en">Yan Pan</span><span data-copy="zh">潘言</span></h1></div>' +
                 '<ul class="nav-links">' +
                 '<li><a href="home.html" class="nav-link">Home</a></li>' +
                 '<li><a href="about.html" class="nav-link">About</a></li>' +

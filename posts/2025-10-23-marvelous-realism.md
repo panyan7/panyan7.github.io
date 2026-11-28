@@ -4,6 +4,7 @@ title_en: "The Kingdom of This World and Pan's Labyrinth: Marvelous Reality"
 date: "2025-10-23"
 language: zh
 background: "[*El reino de este mundo*](https://en.wikipedia.org/wiki/The_Kingdom_of_This_World) (*The Kingdom of This World*) is a 1949 novel by the Cuban author [Alejo Carpentier](https://en.wikipedia.org/wiki/Alejo_Carpentier) about the Haitian Revolution. [*El laberinto del fauno*](https://en.wikipedia.org/wiki/Pan%27s_Labyrinth) (*Pan's Labyrinth*) is a 2006 film by the Mexican director [Guillermo del Toro](https://en.wikipedia.org/wiki/Guillermo_del_Toro) about a story in Francoist Spain in 1944. They are both important magical realism works and share similar structures and interpretations."
+background_zh: "[《人间王国》](https://en.wikipedia.org/wiki/The_Kingdom_of_This_World)（*El reino de este mundo*）是古巴作家[阿莱霍·卡彭铁尔](https://en.wikipedia.org/wiki/Alejo_Carpentier)于 1949 年出版的一部小说，写的是海地革命。[《潘神的迷宫》](https://en.wikipedia.org/wiki/Pan%27s_Labyrinth)（*El laberinto del fauno*）是墨西哥导演[吉尔莫·德尔·托罗](https://en.wikipedia.org/wiki/Guillermo_del_Toro)于 2006 年执导的电影，故事发生在 1944 年佛朗哥统治下的西班牙。两部作品都是魔幻现实主义的代表作，叙事结构相似，也可以从相近的角度解读。"
 ---
 
 作为一个拉美文学爱好者，前几个月在旧金山格外书店买到了古巴作家卡彭铁尔的名作《人间王国》。这本书只有一百页出头，于是我在购买当天晚上就马不停蹄地读完了。过了一段时间，在从纽约回旧金山的航班上，我在飞机上的电影中看到了《潘神的迷宫》。电影的结局让我异常激动，回想起了在床前借着昏暗灯光读完《人间王国》的那个不算遥远的晚上，于是我打算写一写这两部作品。

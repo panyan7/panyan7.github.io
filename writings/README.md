@@ -12,6 +12,7 @@ This folder contains markdown files for blog posts. The blog system automaticall
 ```markdown
 ---
 title: "Your Blog Title"
+title_zh: "文章标题"
 date: "YYYY-MM-DD"
 language: "en"
 ---
@@ -27,7 +28,8 @@ More content...
 
 ## Frontmatter Fields
 
-- `title`: The blog post title
+- `title` is the title in the article’s original language. For an English article, add `title_zh` for the Chinese title. For a Chinese article, add `title_en` for the English title. The site falls back to `title` when a translation is missing.
+- An optional English `background` note can have a Chinese version in `background_zh`. The Markdown body always stays in its original language.
 - `date`: Publication date in YYYY-MM-DD format (handled in local timezone)
 - `language`: Language code (e.g., "en", "zh", "fr", "es") - defaults to "en" if not specified
 
